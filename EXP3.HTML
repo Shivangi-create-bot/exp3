@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<style>
+:root {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --accent: #2563eb;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+}
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 60px 1fr;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main";
+  height: 100vh;
+}
+header {
+  grid-area: header;
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+aside {
+  grid-area: sidebar;
+  background: var(--panel);
+  padding: 20px;
+}
+main {
+  grid-area: main;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 8px;
+}
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  margin: 12px 0;
+}
+</style>
+</head>
+<body>
+<div class="dashboard" id="app">
+  <aside>
+    <h3>Admin</h3>
+    <ul>
+      <li>Dashboard</li>
+      <li>Users</li>
+      <li>Settings</li>
+    </ul>
+  </aside>
+  <header>
+    <h2>Dashboard</h2>
+    <button onclick="toggleTheme()">Toggle Theme</button>
+  </header>
+  <main>
+    <div class="card">Users: 1,245</div>
+    <div class="card">Revenue: $32,400</div>
+    <div class="card">Orders: 320</div>
+    <div class="card">Performance: 87%</div>
+  </main>
+</div>
+<script>
+const app=document.getElementById("app")
+function toggleTheme(){
+  app.dataset.theme=app.dataset.theme==="dark"?"light":"dark"
+}
+</script>
+</body>
+</html>
